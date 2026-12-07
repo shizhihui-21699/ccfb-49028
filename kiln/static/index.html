@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装窑助手 · 梭式窑烧成曲线</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>装窑助手 <small>梭式窑 · 摆位与烧成曲线一体排产</small></h1>
+  <div class="topbar-actions">
+    <button id="btn-clear" class="btn btn-ghost" type="button">清空窑位</button>
+    <button id="btn-run" class="btn btn-primary" type="button">排烧成曲线</button>
+  </div>
+</header>
+
+<main>
+  <!-- 左栏：坯件清单 -->
+  <section class="panel panel-pieces">
+    <h2>待装坯件 <span class="hint" id="pieces-summary"></span></h2>
+    <div id="pieces-list" class="pieces-list"></div>
+  </section>
+
+  <!-- 中栏：窑炉 -->
+  <section class="panel panel-kiln">
+    <div class="kiln-head">
+      <h2>梭式窑窑位</h2>
+      <div class="legend">
+        <span><i class="dot atm-reduction"></i>还原釉（青/钧）</span>
+        <span><i class="dot atm-oxidation"></i>氧化釉（结晶/白）</span>
+        <span><i class="dot blocked"></i>高件封堵</span>
+      </div>
+    </div>
+    <div id="kiln" class="kiln"></div>
+    <p class="kiln-note">
+      窑位温差（定数）：层间 底+20 / 中 0 / 顶−16℃；火口 近+12 / 中 0 / 远−8℃；
+      高件（≥28cm）自身再降 25℃。棚板承重上限 15kg/层。
+    </p>
+  </section>
+
+  <!-- 右栏：结果 -->
+  <section class="panel panel-result">
+    <h2>排产结果</h2>
+
+    <div id="errors" class="errors" hidden></div>
+
+    <div id="result" hidden>
+      <div class="stat-grid">
+        <div class="stat"><b id="stat-setpoint">—</b><span>设定温度 ℃</span></div>
+        <div class="stat"><b id="stat-atm">—</b><span>本窑气氛</span></div>
+        <div class="stat"><b id="stat-total">—</b><span>全程时长</span></div>
+        <div class="stat"><b id="stat-cover">—</b><span>温区覆盖货值</span></div>
+      </div>
+
+      <div class="atm-box" id="atm-box"></div>
+
+      <h3>烧成曲线</h3>
+      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="烧成曲线图"></svg>
+      <div class="chart-legend">
+        <span><i class="line line-oxid"></i>氧化</span>
+        <span><i class="line line-red"></i>还原</span>
+        <span><i class="line line-neutral"></i>中性</span>
+      </div>
+
+      <h3>曲线分段</h3>
+      <table class="seg-table" id="seg-table">
+        <thead><tr><th>阶段</th><th>时长</th><th>温度</th><th>气氛</th><th>说明</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>提示与让步 <span class="hint" id="warn-count"></span></h3>
+      <ul id="warnings" class="warnings"></ul>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      把左侧坯件拖到窑位上（也可点选坯件后点窑位），再点右上角「排烧成曲线」。
+    </div>
+  </section>
+</main>
+
+<footer class="rules">
+  <h2>取舍规则（顾不全时的优先级）</h2>
+  <ol id="policy-rules"></ol>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
